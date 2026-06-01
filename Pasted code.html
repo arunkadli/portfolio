@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arun Kadli — AI & ML Student | Full Stack Developer</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── CSS Reset & Variables ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0d0d0d;
+      --gray-1:  #1a1a1a;
+      --gray-2:  #555;
+      --gray-3:  #999;
+      --gray-4:  #d8d8d8;
+      --gray-5:  #f2f2f2;
+      --white:   #fafafa;
+      --blue:    #2563eb;
+      --blue-lt: #eff4ff;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --nav-h: 72px;
+      --section-gap: 110px;
+      --container: 1380px;
+      --pad-x: clamp(32px, 5vw, 72px);
+    }
+
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--black);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--blue); color: #fff; }
+
+    /* ─── Utility ───────────────────────────────────────────────────── */
+    .container {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+      width: 100%;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.5vw, 88px);
+      font-weight: 300;
+      line-height: 1.08;
+      color: var(--black);
+      margin-bottom: 40px;
+    }
+
+    /* ─── Navbar ────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(250,250,250,.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--gray-4);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: .02em;
+      color: var(--black);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: .04em;
+      color: var(--gray-2);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+
+    /* hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--black);
+      transition: transform .3s, opacity .3s;
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────────────── */
+    #home {
+      min-height: calc(100vh - var(--nav-h));
+      display: flex;
+      align-items: center;
+      margin-top: var(--nav-h);
+    }
+
+    #home > .container {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 72px;
+      align-items: center;
+      width: 100%;
+      padding-block: 72px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--blue);
+    }
+
+    .hero-heading {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 6.5vw, 96px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -.02em;
+      color: var(--black);
+      margin-bottom: 28px;
+    }
+    .hero-heading em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray-2);
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--gray-2);
+      max-width: 520px;
+      line-height: 1.85;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 10px;
+      padding: 15px 36px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1.5px solid var(--black);
+      color: var(--black);
+      background: transparent;
+      cursor: pointer;
+      transition: background .25s, color .25s;
+    }
+    .btn:hover { background: var(--black); color: var(--white); }
+    .btn svg { transition: transform .25s; }
+    .btn:hover svg { transform: translateX(4px); }
+
+    /* ── Photo container ────────────────────────────────────────────── */
+    .hero-photo {
+      position: relative;
+      padding-bottom: 20px;
+      padding-right: 20px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--gray-5);
+      border: 1px solid var(--gray-4);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /*
+     * KEY FIX: position absolute so the image is removed from flex flow
+     * and stretches to fill every pixel of the frame precisely.
+     * object-fit:cover handles cropping while keeping the photo centred.
+     */
+    .photo-frame img {
+      position: absolute;
+      inset: 0;                 /* top:0 right:0 bottom:0 left:0 */
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;  /* keep face in frame for portrait shots */
+      display: block;
+      z-index: 1;               /* sits above the placeholder */
+    }
+
+    /* Placeholder — sits behind the image; hidden automatically once img loads */
+    .photo-placeholder {
+      position: relative;
+      z-index: 0;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+    }
+    .photo-placeholder-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--gray-4);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-placeholder p {
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray-3);
+    }
+
+    /* Decorative corner accent */
+    .photo-accent {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 72px; height: 72px;
+      border: 1.5px solid var(--blue);
+      z-index: 0;
+    }
+
+    /* ─── Divider ───────────────────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--gray-4);
+      margin: 0;
+    }
+
+    /* ─── About ─────────────────────────────────────────────────────── */
+    #about {
+      padding-block: var(--section-gap);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(60px, 8vw, 140px);
+      align-items: start;
+    }
+
+    .about-left {}
+
+    .about-body {
+      font-size: 19px;
+      line-height: 1.95;
+      color: var(--gray-2);
+    }
+    .about-body strong { color: var(--black); font-weight: 500; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--gray-4);
+      border: 1px solid var(--gray-4);
+      margin-top: 52px;
+    }
+    .stat {
+      background: var(--white);
+      padding: 36px 32px;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gray-3);
+    }
+
+    .about-right { padding-top: 8px; }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--gray-4);
+      font-size: 15px;
+    }
+    .detail-row:first-child { border-top: 1px solid var(--gray-4); }
+    .detail-key { color: var(--gray-3); letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
+    .detail-val { color: var(--black); font-weight: 400; text-align: right; max-width: 60%; font-size: 15px; }
+
+    /* ─── Skills ────────────────────────────────────────────────────── */
+    #skills {
+      padding-block: var(--section-gap);
+      background: var(--gray-5);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--gray-4);
+      border: 1px solid var(--gray-4);
+      margin-top: 8px;
+    }
+
+    .skill-group {
+      background: var(--white);
+      padding: 48px 44px;
+    }
+
+    .skill-group-title {
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 18px;
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: .02em;
+      border: 1px solid var(--gray-4);
+      color: var(--gray-1);
+      background: var(--white);
+      transition: border-color .2s, color .2s;
+    }
+    .tag:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ─── Projects ──────────────────────────────────────────────────── */
+    #projects {
+      padding-block: var(--section-gap);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 16px;
+    }
+
+    .project-card {
+      border: 1px solid var(--gray-4);
+      padding: 48px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: border-color .25s, box-shadow .25s;
+      background: var(--white);
+      position: relative;
+    }
+    .project-card:hover {
+      border-color: var(--black);
+      box-shadow: 6px 6px 0 var(--black);
+    }
+
+    .project-num {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--gray-3);
+      font-style: italic;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--black);
+    }
+
+    .project-desc {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--gray-2);
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-tag {
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-lt);
+      padding: 6px 14px;
+    }
+
+    /* ─── Contact ───────────────────────────────────────────────────── */
+    #contact {
+      padding-block: var(--section-gap);
+      background: var(--gray-5);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(60px, 8vw, 140px);
+      align-items: start;
+    }
+
+    .contact-left .hero-desc { margin-bottom: 0; max-width: 520px; }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--gray-4);
+      border: 1px solid var(--gray-4);
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 28px 32px;
+      background: var(--white);
+      text-decoration: none;
+      color: var(--black);
+      font-size: 17px;
+      transition: background .2s;
+    }
+    .contact-link:hover { background: var(--black); color: var(--white); }
+    .contact-link:hover .cl-icon { background: rgba(255,255,255,.12); color: #fff; }
+
+    .cl-icon {
+      width: 44px; height: 44px;
+      background: var(--gray-5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .2s, color .2s;
+    }
+
+    .cl-text {}
+    .cl-label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-3); margin-bottom: 3px; }
+    .cl-value { font-size: 15px; }
+    .contact-link:hover .cl-label { color: rgba(255,255,255,.5); }
+
+    /* ─── Footer ────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--gray-4);
+      padding: 40px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--gray-3);
+    }
+    .footer-inner a { color: var(--gray-2); text-decoration: none; }
+    .footer-inner a:hover { color: var(--black); }
+
+    /* ─── Fade-in animation ─────────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ─── Responsive ────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding-block: 60px;
+      }
+      .hero-photo { max-width: 360px; margin-inline: auto; }
+      .about-inner,
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --section-gap: 80px; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: var(--nav-h); left: 0; right: 0;
+        background: var(--white);
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 1px solid var(--gray-4);
+        padding: 16px 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 32px; display: block; }
+      .nav-toggle { display: flex; }
+      .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══════════════════════════════════════════════════════ -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#home" class="nav-logo">Arun<span>.</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Mobile toggle -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ═══ HERO ══════════════════════════════════════════════════════════ -->
+  <section id="home">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left: text -->
+        <div class="hero-left">
+          <p class="hero-eyebrow fade-in">Portfolio</p>
+
+          <h1 class="hero-heading fade-in" style="transition-delay:.1s">
+            Hi, I'm<br><em>Arun Kadli</em>
+          </h1>
+
+          <p class="hero-sub fade-in" style="transition-delay:.2s">
+            AI &amp; Machine Learning Student &nbsp;·&nbsp; Full Stack Developer
+          </p>
+
+          <p class="hero-desc fade-in" style="transition-delay:.28s">
+            I am a B.Tech Artificial Intelligence &amp; Machine Learning student passionate
+            about AI, Machine Learning, Full Stack Development, Data Science, Automation,
+            Robotics, and smart real-world systems.
+          </p>
+
+          <a href="#about" class="btn fade-in" style="transition-delay:.36s">
+            Know More
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 8h10M9 4l4 4-4 4"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Right: photo -->
+        <div class="hero-photo fade-in" style="transition-delay:.2s">
+          <div class="photo-frame">
+            <img src="arunrk.jpg.jpeg" alt="Arun Kadli" />
+            <!-- Placeholder shown only when image fails to load -->
+            <div class="photo-placeholder">
+              <div class="photo-placeholder-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.5">
+                  <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                </svg>
+              </div>
+              <p>Your Photo Here</p>
+            </div>
+          </div>
+          <div class="photo-accent"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+
+  <!-- ═══ ABOUT ═════════════════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+
+        <!-- Left -->
+        <div class="about-left">
+          <p class="section-label fade-in">About Me</p>
+          <h2 class="section-title fade-in" style="transition-delay:.08s">
+            Building ideas at the intersection of AI &amp; code
+          </h2>
+          <p class="about-body fade-in" style="transition-delay:.16s">
+            I am currently pursuing <strong>B.Tech in Artificial Intelligence &amp; Machine Learning</strong>
+            at <strong>PES University, Bengaluru</strong> (2024–2028). I enjoy building impactful AI-driven
+            solutions, automation systems, and full-stack applications while continuously improving
+            my technical and problem-solving skills.
+          </p>
+
+          <!-- Stats row -->
+          <div class="about-stats fade-in" style="transition-delay:.24s">
+            <div class="stat">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Projects Built</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Technologies</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">2028</div>
+              <div class="stat-label">Expected Grad.</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">AI</div>
+              <div class="stat-label">Primary Domain</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: detail rows -->
+        <div class="about-right fade-in" style="transition-delay:.12s">
+          <div class="detail-row">
+            <span class="detail-key">Name</span>
+            <span class="detail-val">Arun Kadli</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Degree</span>
+            <span class="detail-val">B.Tech — AI &amp; ML</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">University</span>
+            <span class="detail-val">PES University, Bengaluru</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Duration</span>
+            <span class="detail-val">2024 – 2028</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Interests</span>
+            <span class="detail-val">AI · ML · Full Stack · IoT · Robotics</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Location</span>
+            <span class="detail-val">Bengaluru, India</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Status</span>
+            <span class="detail-val">Open to Internships</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+
+  <!-- ═══ SKILLS ════════════════════════════════════════════════════════ -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label fade-in">Expertise</p>
+      <h2 class="section-title fade-in" style="transition-delay:.08s">Skills &amp; Technologies</h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-group fade-in" style="transition-delay:.1s">
+          <p class="skill-group-title">Programming Languages</p>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">C++</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">C</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group fade-in" style="transition-delay:.18s">
+          <p class="skill-group-title">AI / Machine Learning</p>
+          <div class="skill-tags">
+            <span class="tag">TensorFlow</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">NLP</span>
+            <span class="tag">Deep Learning</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+          </div>
+        </div>
+
+        <div class="skill-group fade-in" style="transition-delay:.12s">
+          <p class="skill-group-title">Development &amp; Frameworks</p>
+          <div class="skill-tags">
+            <span class="tag">React.js</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Flask</span>
+            <span class="tag">MERN Stack</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="skill-group fade-in" style="transition-delay:.2s">
+          <p class="skill-group-title">Hardware &amp; IoT</p>
+          <div class="skill-tags">
+            <span class="tag">ESP32</span>
+            <span class="tag">Arduino</span>
+            <span class="tag">Sensor Integration</span>
+            <span class="tag">Embedded Systems</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+
+  <!-- ═══ PROJECTS ══════════════════════════════════════════════════════ -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label fade-in">Work</p>
+      <h2 class="section-title fade-in" style="transition-delay:.08s">Selected Projects</h2>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card fade-in" style="transition-delay:.1s">
+          <span class="project-num">01</span>
+          <h3 class="project-title">AgroVision</h3>
+          <p class="project-desc">
+            AI-powered smart farming system integrating IoT sensors, drone monitoring,
+            crop disease detection via computer vision, and smart irrigation automation.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">AI</span>
+            <span class="project-tag">IoT</span>
+            <span class="project-tag">OpenCV</span>
+            <span class="project-tag">Drones</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card fade-in" style="transition-delay:.18s">
+          <span class="project-num">02</span>
+          <h3 class="project-title">AI Health Assistant</h3>
+          <p class="project-desc">
+            NLP-based conversational chatbot for symptom prediction and intelligent
+            health assistance, designed to support early diagnosis and self-care.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">NLP</span>
+            <span class="project-tag">Chatbot</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Flask</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card fade-in" style="transition-delay:.26s">
+          <span class="project-num">03</span>
+          <h3 class="project-title">Fake News Detector</h3>
+          <p class="project-desc">
+            Machine learning model that classifies news articles as real or fabricated,
+            helping combat misinformation through NLP feature extraction and classification.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">ML</span>
+            <span class="project-tag">NLP</span>
+            <span class="project-tag">Scikit-learn</span>
+            <span class="project-tag">Python</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+
+  <!-- ═══ CONTACT ═══════════════════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner">
+
+        <div class="contact-left">
+          <p class="section-label fade-in">Get In Touch</p>
+          <h2 class="section-title fade-in" style="transition-delay:.08s">Let's Connect</h2>
+          <p class="hero-desc fade-in" style="transition-delay:.16s">
+            Open to internships, collaborations, and conversations around AI, full-stack development,
+            or any cool project ideas. Feel free to reach out.
+          </p>
+        </div>
+
+        <div class="contact-links fade-in" style="transition-delay:.12s">
+
+          <a href="mailto:arunkadli17@gmail.com" class="contact-link">
+            <div class="cl-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
+              </svg>
+            </div>
+            <div class="cl-text">
+              <div class="cl-label">Email</div>
+              <div class="cl-value">arunkadli17@gmail.com</div>
+            </div>
+          </a>
+
+          <a href="https://linkedin.com/in/arun-kadli-347200374" target="_blank" rel="noopener" class="contact-link">
+            <div class="cl-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="2" width="20" height="20" rx="4"/>
+                <path d="M7 10v7M7 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>
+              </svg>
+            </div>
+            <div class="cl-text">
+              <div class="cl-label">LinkedIn</div>
+              <div class="cl-value">https://linkedin.com/in/arun-kadli-347200374</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/arunkadli" target="_blank" rel="noopener" class="contact-link">
+            <div class="cl-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+            </div>
+            <div class="cl-text">
+              <div class="cl-label">GitHub</div>
+              <div class="cl-value">https://github.com/arunkadli</div>
+            </div>
+          </a>
+
+          <a href="tel:+917483310387" class="contact-link">
+            <div class="cl-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/>
+              </svg>
+            </div>
+            <div class="cl-text">
+              <div class="cl-label">Phone</div>
+              <div class="cl-value">+91 74833 10387</div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="container footer-inner">
+      <span>Built with AI &nbsp;·&nbsp; Arun Kadli &nbsp;·&nbsp;</span>
+      <span>PES University, Bengaluru</span>
+    </div>
+  </footer>
+
+
+  <!-- ═══ JAVASCRIPT ════════════════════════════════════════════════════ -->
+  <script>
+    /* ── Mobile nav toggle ── */
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('open');
+    });
+
+    /* Close mobile nav when a link is clicked */
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => links.classList.remove('open'));
+    });
+
+    /* ── Scroll-triggered fade-in ── */
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target); /* fire once */
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    /* ── Active nav link on scroll ── */
+    const sections  = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navAnchors.forEach(a => a.style.color = '');
+            const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+            if (active) active.style.color = '#0d0d0d';
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+
+</body>
+</html>
